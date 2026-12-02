@@ -6,7 +6,7 @@
           <span class="section-kicker">04 / Skills &amp; Stack</span>
           <h2 class="section-title">Technology I Work With</h2>
           <p class="section-subtitle">
-            Technologies I have studied and applied across academic projects and full-stack training.
+            Technologies I have studied and applied across academic and personal web development projects.
             Hover any crystal node to preview, or click to inspect my hands-on context.
           </p>
         </div>

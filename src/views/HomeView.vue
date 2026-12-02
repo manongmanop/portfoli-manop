@@ -43,10 +43,7 @@
       <!-- 05. Projects -->
       <ProjectsSection :projects="projectsData" />
 
-      <!-- 06. Training In INET & Mandatory 3. Learning Journey in INET -->
-      <TrainingSection :training="trainingData" />
-
-      <!-- 07. Contact & Footer -->
+      <!-- 06. Contact & Footer -->
       <ContactFooterSection :contact="contactData" />
     </main>
 
@@ -65,7 +62,6 @@ import {
   techCategories,
   techStackItems,
   projectsData,
-  trainingData,
   contactData
 } from '@/data/portfolioData'
 
@@ -78,7 +74,6 @@ import JourneySection from '@/components/winter/JourneySection.vue'
 import EducationSection from '@/components/winter/EducationSection.vue'
 import TechStackSection from '@/components/winter/TechStackSection.vue'
 import ProjectsSection from '@/components/winter/ProjectsSection.vue'
-import TrainingSection from '@/components/winter/TrainingSection.vue'
 import ContactFooterSection from '@/components/winter/ContactFooterSection.vue'
 import BackToTop from '@/components/winter/BackToTop.vue'
 
@@ -94,7 +89,6 @@ export default {
     EducationSection,
     TechStackSection,
     ProjectsSection,
-    TrainingSection,
     ContactFooterSection,
     BackToTop
   },
@@ -108,13 +102,12 @@ export default {
       techCategories,
       techStackItems,
       projectsData,
-      trainingData,
       contactData,
       theme: 'arctic-light',
       snowEnabled: true,
       activeSection: 'home',
       scrollProgress: 0,
-      sectionOrder: ['home', 'about', 'journey', 'education', 'skills', 'projects', 'training', 'contact']
+      sectionOrder: ['home', 'about', 'journey', 'education', 'skills', 'projects', 'contact']
     }
   },
   mounted() {

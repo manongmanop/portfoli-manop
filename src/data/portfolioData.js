@@ -2,9 +2,8 @@
  * ============================================================================
  * PORTFOLIO CONTENT CONFIGURATION (EDITABLE DATA LAYER)
  * ============================================================================
- * All text, milestones, technology stack notes, project entries, and INET
- * training statuses live here so you can update progress without editing
- * component templates.
+ * All text, milestones, technology stack notes, project entries, and contact
+ * details live here so you can update content without editing templates.
  */
 
 export const navItems = [
@@ -13,7 +12,6 @@ export const navItems = [
   { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'training', label: 'Training In INET' },
   { id: 'contact', label: 'Contact' }
 ]
 
@@ -31,7 +29,7 @@ export const aboutData = {
   title: 'Crafting clean web software with steady curiosity',
   paragraphs: [
     'I am a software developer educated in Information Technology and Innovation Intelligence at the College of Computing, Khon Kaen University. My focus lies in understanding how modern web applications work end-to-end—from thoughtful user interfaces to reliable backend services and databases.',
-    'Through university coursework, hands-on web application projects, and structured technical training at INET, I enjoy solving practical problems, writing maintainable code, and steadily expanding my capabilities across Full-Stack Development and modern software engineering.'
+    'Through university coursework and hands-on web application projects, I enjoy solving practical problems, writing maintainable code, and steadily expanding my capabilities across Full-Stack Development and modern software engineering.'
   ],
   highlights: [
     {
@@ -53,9 +51,9 @@ export const aboutData = {
       icon: 'mdi-compass-outline'
     },
     {
-      label: 'INET Technical Training',
-      value: 'Completed Full-Stack & Infra Track',
-      detail: 'Node.js, Vue.js, Golang, Git & System Infrastructure',
+      label: 'Featured Project',
+      value: 'AI Posture Detection Web App',
+      detail: 'React, Node.js, MongoDB, Firebase & MediaPipe',
       icon: 'mdi-snowflake'
     }
   ]
@@ -69,7 +67,7 @@ export const journeyData = {
   kicker: 'Development Timeline',
   title: 'My Journey',
   subtitle:
-    'A chronological view of my academic foundations, practical software projects, and ongoing engineering training.',
+    'A chronological view of my academic foundations, practical software projects, and continuous engineering growth.',
   milestones: [
     {
       id: 'university-education',
@@ -92,16 +90,6 @@ export const journeyData = {
       tags: ['React', 'Node.js', 'MongoDB', 'Firebase', 'MediaPipe']
     },
     {
-      id: 'inet-training',
-      period: 'Completed',
-      category: 'INET Training',
-      title: 'Technical Training Program at INET',
-      organization: 'Internet Thailand Public Company Limited (INET)',
-      description:
-        'Completed structured technical training covering Node.js backend APIs, Vue.js frontend architecture, Golang fundamentals, Git collaboration, and Linux/Docker/Nginx infrastructure.',
-      tags: ['Node.js', 'Vue.js', 'Golang', 'Git', 'Docker & Linux']
-    },
-        {
       id: 'technical-learning',
       period: 'Ongoing',
       category: 'Technical Learning',
@@ -153,7 +141,7 @@ export const educationData = {
 /**
  * SECTION 04 & MANDATORY SECTION 2: TECHNOLOGY I WORK WITH — INTERACTIVE TECH STACK
  * Notice: No fabricated proficiency percentages. Framed strictly around familiarity,
- * coursework, project usage, and INET training.
+ * coursework, and project usage.
  */
 export const techCategories = [
   { id: 'all', label: 'All Technologies' },
@@ -212,9 +200,9 @@ export const techStackItems = [
     category: 'frontend',
     categoryLabel: 'Frontend',
     iconKey: 'vue',
-    context: 'INET Training & Portfolio',
+    context: 'Frontend Framework & Portfolio',
     description: 'Progressive component-based frontend framework with reactive templates and structured state management.',
-    experience: 'Studied through INET technical training and used to craft interactive component-based web applications including this portfolio.'
+    experience: 'Studied and used to craft interactive component-based web applications including this portfolio.'
   },
 
   // Backend
@@ -224,9 +212,9 @@ export const techStackItems = [
     category: 'backend',
     categoryLabel: 'Backend',
     iconKey: 'nodejs',
-    context: 'Project & INET Training',
+    context: 'Project & Backend Experience',
     description: 'Event-driven JavaScript runtime for server-side logic, RESTful APIs, and asynchronous backend workflows.',
-    experience: 'Used in full-stack web projects and studied further in INET backend development training.'
+    experience: 'Used in full-stack web projects for server-side logic, API routing, and asynchronous backend workflows.'
   },
   {
     id: 'expressjs',
@@ -244,9 +232,9 @@ export const techStackItems = [
     category: 'backend',
     categoryLabel: 'Backend',
     iconKey: 'golang',
-    context: 'INET Training',
+    context: 'Backend Study',
     description: 'Statically typed, compiled language designed for clean syntax, reliability, and backend services.',
-    experience: 'Studied Go fundamentals, syntax, data types, functions, and backend programming concepts during INET training.'
+    experience: 'Studied Go fundamentals, syntax, data types, functions, and backend programming concepts.'
   },
 
   // Database
@@ -266,7 +254,7 @@ export const techStackItems = [
     category: 'database',
     categoryLabel: 'Database',
     iconKey: 'mysql',
-    context: 'Academic & Training Study',
+    context: 'Academic Study',
     description: 'Relational database management system using structured SQL schemas, joins, and transactions.',
     experience: 'Studied relational schema design, SQL queries, and structured data persistence in academic coursework.'
   },
@@ -278,9 +266,9 @@ export const techStackItems = [
     category: 'devops',
     categoryLabel: 'DevOps & Infrastructure',
     iconKey: 'docker',
-    context: 'Tools & INET Infrastructure Training',
+    context: 'Containerization Tool',
     description: 'Containerization platform for packaging applications and dependencies into consistent runtime environments.',
-    experience: 'Studied containerization concepts, Dockerfiles, and consistent deployment workflows during INET System & Infrastructure training.'
+    experience: 'Studied containerization concepts, Dockerfiles, and consistent deployment workflows for web applications.'
   },
   {
     id: 'linux',
@@ -288,9 +276,9 @@ export const techStackItems = [
     category: 'devops',
     categoryLabel: 'DevOps & Infrastructure',
     iconKey: 'linux',
-    context: 'INET Infrastructure Training',
+    context: 'System & Infrastructure',
     description: 'Command-line server operations, process management, reverse proxying, and web application hosting basics.',
-    experience: 'Explored Linux CLI fundamentals, Nginx configuration basics, and deployment concepts in INET training.'
+    experience: 'Explored Linux CLI fundamentals, Nginx configuration basics, and web application deployment concepts.'
   },
   {
     id: 'vercel',
@@ -320,9 +308,9 @@ export const techStackItems = [
     category: 'tools',
     categoryLabel: 'Development Tools',
     iconKey: 'git',
-    context: 'Daily Workflow & INET Training',
+    context: 'Daily Workflow',
     description: 'Distributed version control, branching strategies, pull requests, and collaborative code management.',
-    experience: 'Used across academic projects and reinforced with structured branching/merging workflows in INET training.'
+    experience: 'Used across academic and personal projects for structured branching, merging, and collaborative workflows.'
   },
   {
     id: 'postman',
@@ -332,7 +320,7 @@ export const techStackItems = [
     iconKey: 'postman',
     context: 'API Testing Tool',
     description: 'API client for testing HTTP endpoints, inspecting payloads, and verifying backend status responses.',
-    experience: 'Used to test and debug RESTful API endpoints during full-stack and backend training exercises.'
+    experience: 'Used to test and debug RESTful API endpoints during full-stack and backend web development.'
   },
   {
     id: 'figma',
@@ -431,155 +419,8 @@ export const projectsData = {
   ]
 }
 
-/**
- * SECTION 06 & MANDATORY SECTION 3: LEARNING JOURNEY IN INET
- * Complete integrated summary of all INET technical training topics and outcomes.
- */
-export const trainingData = {
-  kicker: '06 / Technical Training',
-  title: 'TECHNICAL TRAINING In INET',
-  subtitle:
-    'Completed Technical Training at INET — a unified overview of all trained technologies, core engineering practices, and practical takeaways gained.',
-  completionBadge: 'Completed · All 5 Core Modules',
-  overview: {
-    trainedTitle: 'What I Trained At INET',
-    trainedSummary:
-      'Completed hands-on training across 5 core software engineering pillars—spanning frontend component design, backend APIs in JavaScript and Go, collaborative version control, and Linux/container deployment fundamentals.',
-    trainedPillars: [
-      { title: 'Node.js & Express', detail: 'Backend architecture, async programming & RESTful APIs' },
-      { title: 'Vue.js', detail: 'Component-based UI design, state flow & structured routing' },
-      { title: 'Golang', detail: 'Go syntax, data types, functions, structs & backend concepts' },
-      { title: 'Git & Version Control', detail: 'Branching, merging, conflict resolution & team workflow' },
-      { title: 'System & Infrastructure', detail: 'Linux CLI, Docker containerization, Nginx & deployment' }
-    ],
-    gainedTitle: 'What I Gained From This Training',
-    gainedSummary:
-      'Transitioned from writing isolated academic code to understanding how modern web applications are structured, versioned, containerized, and prepared for real deployment.',
-    gainedOutcomes: [
-      {
-        title: 'End-to-End Full-Stack Perspective',
-        detail: 'Connected frontend UI components (Vue.js) cleanly with structured backend APIs (Node.js & Golang).'
-      },
-      {
-        title: 'Cleaner Backend & API Discipline',
-        detail: 'Learned asynchronous patterns, structured endpoint design, error handling, and API verification with Postman.'
-      },
-      {
-        title: 'Collaborative Engineering Workflow',
-        detail: 'Adopted clean Git branching, commit hygiene, merging, and repository practices for team development.'
-      },
-      {
-        title: 'Deployment & Infrastructure Readiness',
-        detail: 'Understood Linux command-line basics, Docker containerization, and Nginx reverse-proxy concepts for consistent environments.'
-      }
-    ]
-  },
-  topics: [
-    {
-      id: 'nodejs',
-      number: '01',
-      title: 'Node.js',
-      iconKey: 'nodejs',
-      status: 'Completed',
-      shortDescription:
-        'Backend development, API development, asynchronous programming, and server-side concepts.',
-      whatILearned:
-        'Learned how server-side JavaScript handles non-blocking I/O, structured REST API routing, request validation, and modular backend code organization.',
-      keyConcepts: [
-        'Asynchronous programming (Promises, async/await, Event Loop)',
-        'RESTful API design & HTTP status conventions',
-        'Express.js routing, middleware, and error handling',
-        'Environment configuration & modular project structure'
-      ],
-      tools: ['Node.js', 'Express.js', 'Postman', 'REST API'],
-      exercises:
-        'Built and tested REST API endpoints with structured request/response handling and verified endpoint behavior using Postman.'
-    },
-    {
-      id: 'vuejs',
-      number: '02',
-      title: 'Vue.js',
-      iconKey: 'vue',
-      status: 'Completed',
-      shortDescription:
-        'Component-based development, Vue fundamentals, application structure, and frontend development.',
-      whatILearned:
-        'Practiced reusable component design, reactive data binding, props/events communication, and structuring clean multi-section frontend applications.',
-      keyConcepts: [
-        'Single-File Components (SFC) & template syntax',
-        'Component props, custom events & reactive state',
-        'Vue Router navigation & structured directory layout',
-        'Reusable UI composition and clean responsive styling'
-      ],
-      tools: ['Vue.js', 'Vue Router', 'HTML / CSS', 'JavaScript'],
-      exercises:
-        'Developed interactive UI components, profile layouts, and modular views—including applying Vue.js architecture directly in this portfolio.'
-    },
-    {
-      id: 'golang',
-      number: '03',
-      title: 'Golang',
-      iconKey: 'golang',
-      status: 'Completed',
-      shortDescription:
-        'Programming fundamentals, syntax, data types, functions, and backend concepts.',
-      whatILearned:
-        'Learned Go’s strongly typed syntax, clean control flow, structs, interfaces, and how compiled Go programs structure backend logic.',
-      keyConcepts: [
-        'Go syntax, variables, slices, maps & structs',
-        'Functions, multiple return values & explicit error handling',
-        'Packages, modules, and clean code conventions',
-        'Introductory HTTP handlers and backend service concepts'
-      ],
-      tools: ['Golang', 'Go Modules', 'VS Code', 'CLI'],
-      exercises:
-        'Completed foundational Go programming exercises covering data structures, functions, and basic backend service patterns.'
-    },
-    {
-      id: 'git',
-      number: '04',
-      title: 'Git & Version Control',
-      iconKey: 'git',
-      status: 'Completed',
-      shortDescription:
-        'Version control, Git workflow, branching, merging, and collaboration.',
-      whatILearned:
-        'Strengthened everyday version control habits for tracking changes cleanly, working on isolated feature branches, and resolving merge conflicts systematically.',
-      keyConcepts: [
-        'Repository initialization, staging, commits & history inspection',
-        'Feature branching and clean commit conventions',
-        'Merging, resolving conflicts & remote synchronization',
-        'Collaborative pull request workflows on GitHub'
-      ],
-      tools: ['Git', 'GitHub', 'CLI'],
-      exercises:
-        'Managed workshop and portfolio repositories with structured commits, feature branches, and remote GitHub synchronization.'
-    },
-    {
-      id: 'system-infra',
-      number: '05',
-      title: 'System & Infrastructure',
-      iconKey: 'linux',
-      status: 'Completed',
-      shortDescription:
-        'Linux fundamentals, command-line operations, Docker, containerization, Nginx, and deployment concepts.',
-      whatILearned:
-        'Learned how applications move from local development into reproducible containerized environments and reverse-proxied servers.',
-      keyConcepts: [
-        'Linux command-line navigation, permissions & process basics',
-        'Docker images, containers & Dockerfile fundamentals',
-        'Nginx web server & reverse proxy concepts',
-        'Application deployment and environment parity'
-      ],
-      tools: ['Linux', 'Docker', 'Nginx', 'Shell CLI'],
-      exercises:
-        'Practiced Linux CLI workflows, containerizing web applications with Docker, and configuring Nginx routing concepts.'
-    }
-  ]
-}
-
 export const contactData = {
-  kicker: '07 / Contact',
+  kicker: '06 / Contact',
   title: 'Get In Touch',
   closingMessage: "Let's build something meaningful together.",
   subMessage:

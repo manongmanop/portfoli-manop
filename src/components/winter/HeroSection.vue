@@ -107,7 +107,7 @@
 
           <div class="floating-chip chip-bottom frost-card">
             <span class="mdi mdi-compass-rose"></span>
-            <span>Training in INET</span>
+            <span>Junior Software Engineer</span>
           </div>
         </div>
       </div>
