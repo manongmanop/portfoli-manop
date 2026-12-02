@@ -3,13 +3,14 @@ import App from './App.vue'
 import './registerServiceWorker'
 import router from './router'
 import store from './store'
-import vuetify from './plugins/vuetify'
+import revealDirective from './directives/reveal'
 import './assets/main.css'
+
 Vue.config.productionTip = false
+Vue.directive('reveal', revealDirective)
 
 new Vue({
   router,
   store,
-  vuetify,
   render: h => h(App)
 }).$mount('#app')
