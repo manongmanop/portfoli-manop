@@ -73,7 +73,7 @@ export const journeyData = {
   milestones: [
     {
       id: 'university-education',
-      period: '2022 – 2026 (Editable)',
+      period: '2022 – 2026',
       category: 'University Education',
       title: 'Information Technology and Innovation Intelligence',
       organization: 'College of Computing, Khon Kaen University',
@@ -82,18 +82,8 @@ export const journeyData = {
       tags: ['Software Engineering', 'Web Technologies', 'Databases', 'IT Foundations']
     },
     {
-      id: 'technical-learning',
-      period: 'Ongoing',
-      category: 'Technical Learning',
-      title: 'Full-Stack Web & Modern Tooling Exploration',
-      organization: 'Self-Directed Study & Practice',
-      description:
-        'Practiced building interactive user interfaces with HTML, CSS, JavaScript, React, and Vue.js alongside backend APIs and data persistence.',
-      tags: ['HTML / CSS / JS', 'React', 'Vue.js', 'REST APIs']
-    },
-    {
       id: 'academic-projects',
-      period: '2025 – 2026 (Editable)',
+      period: '2025 – 2026',
       category: 'Academic Projects',
       title: 'AI Exercise Posture Detection & Analysis Web App',
       organization: 'Full-Stack & AI Integration Project',
@@ -103,13 +93,23 @@ export const journeyData = {
     },
     {
       id: 'inet-training',
-      period: 'Completed (Editable)',
+      period: 'Completed',
       category: 'INET Training',
       title: 'Technical Training Program at INET',
       organization: 'Internet Thailand Public Company Limited (INET)',
       description:
         'Completed structured technical training covering Node.js backend APIs, Vue.js frontend architecture, Golang fundamentals, Git collaboration, and Linux/Docker/Nginx infrastructure.',
       tags: ['Node.js', 'Vue.js', 'Golang', 'Git', 'Docker & Linux']
+    },
+        {
+      id: 'technical-learning',
+      period: 'Ongoing',
+      category: 'Technical Learning',
+      title: 'Full-Stack Web & Modern Tooling Exploration',
+      organization: 'Self-Directed Study & Practice',
+      description:
+        'Practiced building interactive user interfaces with HTML, CSS, JavaScript, React, and Vue.js alongside backend APIs and data persistence.',
+      tags: ['HTML / CSS / JS', 'React', 'Vue.js', 'REST APIs']
     },
     {
       id: 'professional-development',
@@ -361,6 +361,24 @@ export const projectsData = {
     badge: 'Featured Project',
     name: 'WEBSITE FOR EXERCISE POSTURE DETECTION AND ANALYSIS USING AI',
     shortName: 'AI Exercise Posture Detection & Analysis',
+    // Set your cover screenshot and optional additional gallery screenshots here:
+    // image: require('@/assets/projects/ai-posture-home.png'),
+    // gallery: [
+    //   { src: require('@/assets/projects/ai-posture-home.png'), caption: 'Homepage & Exercise Selection' },
+    //   { src: require('@/assets/projects/ai-posture-workout.png'), caption: 'Real-Time AI Posture Detection' },
+    //   { src: require('@/assets/projects/ai-posture-summary.png'), caption: 'Workout Summary & History' }
+    // ],
+    // Or put files in public/img/projects/ and use string paths like '/img/projects/ai-posture-home.png'
+    image: '/img/projects/image-home.png',
+    gallery: [
+      { src: ('/img/projects/ExerciseDetail.png'), caption: 'Exercise Detail Page' },
+      { src: ('/img/projects/Detection.png'), caption: 'Real-Time AI Pose Detection' },
+      { src: ('/img/projects/History.png'), caption: 'Exercise History Page' },
+      { src: ('/img/projects/Profile.png'), caption: 'Profile & Account Page' },
+      { src: ('/img/projects/Summary.png'), caption: 'Exercise Summary Page' },
+
+    ],
+    imageAlt: 'Screenshot of Website for Exercise Posture Detection and Analysis Using AI',
     description:
       'A web application that uses AI-based pose detection to analyze exercise posture, count repetitions, track workout duration, and provide exercise feedback.',
     technologies: ['React', 'Node.js', 'MongoDB', 'Firebase', 'MediaPipe'],
@@ -388,6 +406,8 @@ export const projectsData = {
       id: 'placeholder-fullstack',
       badge: 'Project Slot 02 (Editable)',
       name: 'Full-Stack Web Application',
+      image: null,
+      gallery: [],
       description:
         'Reserved slot for an upcoming full-stack web project built with Vue.js / React and RESTful backend services. Update details in portfolioData.js when ready.',
       technologies: ['Vue.js', 'Node.js', 'Express.js', 'MySQL'],
@@ -399,6 +419,8 @@ export const projectsData = {
       id: 'placeholder-backend-docker',
       badge: 'Project Slot 03 (Editable)',
       name: 'Backend API & Containerized Service',
+      image: null,
+      gallery: [],
       description:
         'Reserved slot for a backend API & infrastructure practice project featuring Golang or Node.js packaged with Docker. Update details in portfolioData.js when ready.',
       technologies: ['Golang', 'Docker', 'Postman', 'Git'],

@@ -9,50 +9,41 @@
 
       <!-- Featured Project Card -->
       <article class="featured-project frost-card" v-reveal="{ variant: 'scale', delay: 80 }">
-        <!-- Visual Thumbnail / Interactive Winter UI Mockup -->
+        <!-- Real Project Screenshot Showcase -->
         <div class="featured-visual" @click="openPreview(projects.featured)">
-          <div class="mockup-window">
-            <div class="mockup-bar">
-              <div class="mockup-dots">
+          <div class="media-window">
+            <div class="media-bar">
+              <div class="media-dots">
                 <span></span><span></span><span></span>
               </div>
-              <span class="mockup-url">ai-posture-analysis / workout-session</span>
+              <span class="media-label">{{ projects.featured.shortName || projects.featured.name }}</span>
             </div>
 
-            <div class="mockup-canvas">
-              <!-- Pose Detection Skeletal Visualization -->
-              <div class="pose-viewport">
-                <span class="pose-chip">MediaPipe Pose</span>
-                <svg class="pose-skeleton" viewBox="0 0 180 180" fill="none">
-                  <circle cx="90" cy="36" r="12" stroke="currentColor" stroke-width="2" />
-                  <line x1="90" y1="48" x2="90" y2="96" stroke="currentColor" stroke-width="2.2" />
-                  <polyline points="54,78 72,62 90,60 108,62 126,78" stroke="currentColor" stroke-width="2.2" />
-                  <polyline points="66,144 76,118 90,96 104,118 114,144" stroke="currentColor" stroke-width="2.2" />
-                  <!-- Joint Keypoints -->
-                  <circle cx="90" cy="60" r="3.5" fill="#F4F8FC" />
-                  <circle cx="72" cy="62" r="3.5" fill="#F4F8FC" />
-                  <circle cx="108" cy="62" r="3.5" fill="#F4F8FC" />
-                  <circle cx="90" cy="96" r="3.5" fill="#F4F8FC" />
-                  <circle cx="76" cy="118" r="3.5" fill="#F4F8FC" />
-                  <circle cx="104" cy="118" r="3.5" fill="#F4F8FC" />
-                </svg>
+            <div class="media-stage">
+              <img
+                v-if="projects.featured.image && !featuredImgError"
+                :src="projects.featured.image"
+                :alt="projects.featured.imageAlt || projects.featured.name"
+                class="featured-screenshot"
+                @error="featuredImgError = true"
+              />
+              <div v-else class="screenshot-placeholder">
+                <div class="placeholder-icon-ring">
+                  <span class="mdi mdi-image-outline"></span>
+                </div>
+                <span class="placeholder-heading">Project Screenshot Ready</span>
+                <p class="placeholder-hint">
+                  Place your screenshot in <code>src/assets/</code> (or <code>public/img/projects/</code>) and set
+                  <code>projectsData.featured.image</code> in <code>src/data/portfolioData.js</code>.
+                </p>
               </div>
 
-              <!-- Live Telemetry Cards (Illustrative UI Mockup) -->
-              <div class="mockup-metrics">
-                <div class="mock-stat">
-                  <span class="mock-stat-label">Posture Analysis</span>
-                  <span class="mock-stat-val">Real-Time Keypoints</span>
-                </div>
-                <div class="mock-stat">
-                  <span class="mock-stat-label">Rep Counter &amp; Timer</span>
-                  <span class="mock-stat-val">Workout Tracking</span>
-                </div>
-                <div class="mock-stat">
-                  <span class="mock-stat-label">Summary &amp; History</span>
-                  <span class="mock-stat-val">MongoDB + Firebase</span>
-                </div>
-              </div>
+              <span v-if="featuredImageCount > 0 && !featuredImgError" class="preview-pill">
+                <span class="mdi mdi-image-multiple-outline"></span>
+                <span>
+                  {{ featuredImageCount > 1 ? `Click to view ${featuredImageCount} images` : 'Click to view popup' }}
+                </span>
+              </span>
             </div>
           </div>
         </div>
@@ -131,8 +122,14 @@
           class="placeholder-card frost-card"
           v-reveal="{ delay: 140 + idx * 90 }"
         >
-          <div class="placeholder-thumb">
-            <div class="thumb-pattern">
+          <div class="placeholder-thumb" @click="openPreview(proj)">
+            <img
+              v-if="proj.image"
+              :src="proj.image"
+              :alt="proj.name"
+              class="placeholder-img"
+            />
+            <div v-else class="thumb-pattern">
               <span class="mdi mdi-cube-outline"></span>
               <span>Editable Project Preview</span>
             </div>
@@ -176,14 +173,14 @@
       </div>
     </div>
 
-    <!-- Interactive Project Preview Modal -->
+    <!-- Interactive Project Preview & Image Gallery Popup -->
     <transition name="modal-fade">
       <div
         v-if="activeModalProject"
         class="project-modal-backdrop"
         role="dialog"
         aria-modal="true"
-        @click.self="activeModalProject = null"
+        @click.self="closePreview"
       >
         <div class="project-modal frost-card">
           <div class="modal-top">
@@ -195,10 +192,83 @@
               type="button"
               class="modal-close"
               aria-label="Close project preview"
-              @click="activeModalProject = null"
+              @click="closePreview"
             >
               <span class="mdi mdi-close"></span>
             </button>
+          </div>
+
+          <!-- Interactive Multi-Image Gallery inside Popup -->
+          <div v-if="modalImages.length > 0" class="modal-gallery">
+            <div class="gallery-stage">
+              <img
+                :src="currentModalImage.src"
+                :alt="currentModalImage.caption || activeModalProject.name"
+                class="modal-screenshot"
+                @click="isLightboxZoomed = true"
+              />
+
+              <button
+                v-if="modalImages.length > 1"
+                type="button"
+                class="gallery-nav prev"
+                aria-label="Previous screenshot"
+                @click.stop="prevImage"
+              >
+                <span class="mdi mdi-chevron-left"></span>
+              </button>
+
+              <button
+                v-if="modalImages.length > 1"
+                type="button"
+                class="gallery-nav next"
+                aria-label="Next screenshot"
+                @click.stop="nextImage"
+              >
+                <span class="mdi mdi-chevron-right"></span>
+              </button>
+
+              <div class="gallery-overlay-bar">
+                <span class="gallery-counter">
+                  {{ activeImageIndex + 1 }} / {{ modalImages.length }}
+                </span>
+                <button
+                  type="button"
+                  class="zoom-btn"
+                  aria-label="Enlarge screenshot"
+                  @click.stop="isLightboxZoomed = true"
+                >
+                  <span class="mdi mdi-arrow-expand-all"></span>
+                  <span>Zoom</span>
+                </button>
+              </div>
+            </div>
+
+            <p v-if="currentModalImage.caption" class="gallery-caption">
+              {{ currentModalImage.caption }}
+            </p>
+
+            <!-- Thumbnail Strip -->
+            <div v-if="modalImages.length > 1" class="gallery-thumbs">
+              <button
+                v-for="(img, idx) in modalImages"
+                :key="'thumb-' + idx"
+                type="button"
+                class="thumb-item"
+                :class="{ 'is-active': activeImageIndex === idx }"
+                @click="activeImageIndex = idx"
+              >
+                <img :src="img.src" :alt="img.caption || `Screenshot ${idx + 1}`" />
+              </button>
+            </div>
+          </div>
+
+          <div v-else class="modal-empty-gallery">
+            <span class="mdi mdi-image-multiple-outline"></span>
+            <span>
+              Add screenshots to <code>image</code> and <code>gallery</code> in
+              <code>src/data/portfolioData.js</code> to display interactive project images here.
+            </span>
           </div>
 
           <p class="modal-desc">{{ activeModalProject.description }}</p>
@@ -257,6 +327,57 @@
         </div>
       </div>
     </transition>
+
+    <!-- Fullscreen Image Lightbox Zoom -->
+    <transition name="modal-fade">
+      <div
+        v-if="isLightboxZoomed && currentModalImage"
+        class="lightbox-backdrop"
+        role="dialog"
+        aria-modal="true"
+        @click.self="isLightboxZoomed = false"
+      >
+        <button
+          type="button"
+          class="lightbox-close"
+          aria-label="Close fullscreen image"
+          @click="isLightboxZoomed = false"
+        >
+          <span class="mdi mdi-close"></span>
+        </button>
+
+        <button
+          v-if="modalImages.length > 1"
+          type="button"
+          class="lightbox-nav prev"
+          aria-label="Previous image"
+          @click.stop="prevImage"
+        >
+          <span class="mdi mdi-chevron-left"></span>
+        </button>
+
+        <div class="lightbox-figure">
+          <img
+            :src="currentModalImage.src"
+            :alt="currentModalImage.caption || activeModalProject.name"
+            class="lightbox-img"
+          />
+          <p v-if="currentModalImage.caption" class="lightbox-caption">
+            {{ currentModalImage.caption }} ({{ activeImageIndex + 1 }} / {{ modalImages.length }})
+          </p>
+        </div>
+
+        <button
+          v-if="modalImages.length > 1"
+          type="button"
+          class="lightbox-nav next"
+          aria-label="Next image"
+          @click.stop="nextImage"
+        >
+          <span class="mdi mdi-chevron-right"></span>
+        </button>
+      </div>
+    </transition>
   </section>
 </template>
 
@@ -272,13 +393,87 @@ export default {
   data() {
     return {
       activeModalProject: null,
-      linkNotice: ''
+      activeImageIndex: 0,
+      isLightboxZoomed: false,
+      linkNotice: '',
+      featuredImgError: false
     }
   },
+  computed: {
+    featuredImageCount() {
+      return this.normalizeProjectImages(this.projects.featured).length
+    },
+    modalImages() {
+      if (!this.activeModalProject) return []
+      return this.normalizeProjectImages(this.activeModalProject)
+    },
+    currentModalImage() {
+      return this.modalImages[this.activeImageIndex] || null
+    }
+  },
+  mounted() {
+    window.addEventListener('keydown', this.onKeydown)
+  },
+  beforeDestroy() {
+    window.removeEventListener('keydown', this.onKeydown)
+  },
   methods: {
+    normalizeProjectImages(project) {
+      if (!project) return []
+      const list = []
+      const seen = new Set()
+
+      const pushEntry = (entry) => {
+        if (!entry) return
+        const src = typeof entry === 'string' ? entry : entry.src
+        if (!src || seen.has(src)) return
+        seen.add(src)
+        list.push({
+          src,
+          caption: typeof entry === 'object' ? (entry.caption || '') : ''
+        })
+      }
+
+      if (project.image) {
+        pushEntry({ src: project.image, caption: project.imageAlt || '' })
+      }
+      if (Array.isArray(project.gallery)) {
+        project.gallery.forEach(pushEntry)
+      }
+      return list
+    },
     openPreview(project) {
       this.linkNotice = ''
+      this.activeImageIndex = 0
+      this.isLightboxZoomed = false
       this.activeModalProject = project
+    },
+    closePreview() {
+      this.isLightboxZoomed = false
+      this.activeModalProject = null
+    },
+    prevImage() {
+      if (this.modalImages.length <= 1) return
+      this.activeImageIndex =
+        (this.activeImageIndex - 1 + this.modalImages.length) % this.modalImages.length
+    },
+    nextImage() {
+      if (this.modalImages.length <= 1) return
+      this.activeImageIndex = (this.activeImageIndex + 1) % this.modalImages.length
+    },
+    onKeydown(e) {
+      if (!this.activeModalProject) return
+      if (e.key === 'Escape') {
+        if (this.isLightboxZoomed) {
+          this.isLightboxZoomed = false
+        } else {
+          this.closePreview()
+        }
+      } else if (e.key === 'ArrowLeft') {
+        this.prevImage()
+      } else if (e.key === 'ArrowRight') {
+        this.nextImage()
+      }
     },
     handleExternalLink(url, label) {
       if (url) {
@@ -286,7 +481,7 @@ export default {
         return
       }
       if (!this.activeModalProject) {
-        this.activeModalProject = this.projects.featured
+        this.openPreview(this.projects.featured)
       }
       this.linkNotice = `${label} URL is not linked yet. Add your actual URL in src/data/portfolioData.js when ready.`
     }
@@ -308,114 +503,300 @@ export default {
   cursor: pointer;
 }
 
-.mockup-window {
+.media-window {
   border-radius: 20px;
   overflow: hidden;
-  background: var(--deep-navy);
-  border: 1px solid rgba(169, 197, 220, 0.28);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-frost);
   box-shadow: var(--shadow-frost-lg);
   transition: transform var(--transition-base);
 }
 
-.featured-project:hover .mockup-window {
-  transform: scale(1.018);
+.featured-project:hover .media-window {
+  transform: scale(1.015);
 }
 
-.mockup-bar {
+.media-bar {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.7rem 1rem;
-  background: rgba(18, 32, 48, 0.72);
-  border-bottom: 1px solid rgba(169, 197, 220, 0.16);
+  padding: 0.72rem 1rem;
+  background: var(--deep-navy);
+  border-bottom: 1px solid rgba(169, 197, 220, 0.22);
 }
 
-.mockup-dots {
+.media-dots {
   display: flex;
   gap: 0.35rem;
 }
 
-.mockup-dots span {
+.media-dots span {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(220, 234, 245, 0.35);
+  background: rgba(220, 234, 245, 0.4);
 }
 
-.mockup-url {
+.media-label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--frost-blue);
-  opacity: 0.85;
+  font-size: 0.72rem;
+  color: var(--ice-blue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.mockup-canvas {
-  padding: 1.25rem;
-  display: grid;
-  grid-template-columns: 1fr 0.95fr;
-  gap: 1rem;
-  align-items: center;
-}
-
-.pose-viewport {
+.media-stage {
   position: relative;
-  border-radius: 14px;
-  padding: 1rem;
-  background: linear-gradient(155deg, rgba(102, 136, 168, 0.24), rgba(220, 234, 245, 0.08));
-  border: 1px solid rgba(169, 197, 220, 0.25);
+  aspect-ratio: 16 / 10.5;
+  background: linear-gradient(145deg, var(--ice-blue), rgba(244, 248, 252, 0.85));
+  overflow: hidden;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 210px;
 }
 
-.pose-chip {
+.featured-screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+
+.featured-project:hover .featured-screenshot {
+  transform: scale(1.04);
+}
+
+.preview-pill {
   position: absolute;
-  top: 0.65rem;
-  left: 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  padding: 0.2rem 0.55rem;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.35rem 0.78rem;
   border-radius: var(--radius-pill);
-  background: rgba(244, 248, 252, 0.14);
-  color: var(--ice-blue);
-}
-
-.pose-skeleton {
-  width: 145px;
-  height: 145px;
-  color: var(--frost-blue);
-}
-
-.mockup-metrics {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.mock-stat {
-  padding: 0.65rem 0.8rem;
-  border-radius: 12px;
-  background: rgba(244, 248, 252, 0.08);
-  border: 1px solid rgba(169, 197, 220, 0.2);
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.mock-stat-label {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--frost-blue);
-}
-
-.mock-stat-val {
-  font-size: 0.8rem;
-  font-weight: 600;
+  background: rgba(37, 59, 85, 0.82);
+  backdrop-filter: blur(8px);
   color: var(--snow-white);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.screenshot-placeholder {
+  padding: 1.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--deep-navy);
+}
+
+.placeholder-icon-ring {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border-frost);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  color: var(--steel-blue);
+}
+
+.placeholder-heading {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--deep-navy);
+}
+
+.placeholder-hint {
+  max-width: 340px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--slate-gray);
+}
+
+.placeholder-hint code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--deep-navy);
+}
+
+.placeholder-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-base);
+}
+
+.placeholder-card:hover .placeholder-img {
+  transform: scale(1.04);
+}
+
+.modal-gallery {
+  margin-bottom: 1.35rem;
+}
+
+.gallery-stage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-frost);
+  background: var(--bg-ice-tint);
+}
+
+.modal-screenshot {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 248, 252, 0.38);
+  background: rgba(37, 59, 85, 0.78);
+  color: var(--snow-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.gallery-nav:hover {
+  background: var(--deep-navy);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.gallery-nav.prev {
+  left: 0.75rem;
+}
+
+.gallery-nav.next {
+  right: 0.75rem;
+}
+
+.gallery-overlay-bar {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.gallery-counter,
+.zoom-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(37, 59, 85, 0.82);
+  backdrop-filter: blur(8px);
+  color: var(--snow-white);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  border: 1px solid rgba(244, 248, 252, 0.2);
+}
+
+.zoom-btn {
+  cursor: pointer;
+}
+
+.zoom-btn:hover {
+  background: var(--deep-navy);
+}
+
+.gallery-caption {
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.gallery-thumbs {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+}
+
+.thumb-item {
+  width: 74px;
+  height: 52px;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: var(--bg-ice-tint);
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.68;
+  transition: opacity var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.thumb-item:hover {
+  opacity: 0.95;
+}
+
+.thumb-item.is-active {
+  opacity: 1;
+  border-color: var(--deep-navy);
+  transform: translateY(-2px);
+}
+
+.thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-empty-gallery {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-ice-tint);
+  border: 1px dashed var(--border-strong);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.modal-empty-gallery .mdi {
+  font-size: 1.35rem;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.modal-empty-gallery code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-primary);
 }
 
 .project-badge {
@@ -581,6 +962,7 @@ export default {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .thumb-pattern {
@@ -635,15 +1017,16 @@ export default {
   background: rgba(27, 44, 64, 0.58);
   backdrop-filter: blur(8px);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 1.25rem;
+  overflow-y: auto;
+  padding: 5.75rem 1.25rem 2rem;
 }
 
 .project-modal {
-  max-width: 680px;
+  max-width: 760px;
   width: 100%;
-  max-height: 88vh;
+  max-height: calc(100vh - 7.75rem);
   overflow-y: auto;
   padding: 2rem;
   background: var(--bg-elevated);
@@ -714,6 +1097,85 @@ export default {
   border-top: 1px solid var(--border-subtle);
 }
 
+/* Fullscreen Lightbox */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(16, 28, 42, 0.9);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.lightbox-figure {
+  max-width: 92vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 14px;
+  border: 1px solid rgba(169, 197, 220, 0.3);
+  box-shadow: var(--shadow-frost-lg);
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  color: var(--ice-blue);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 248, 252, 0.3);
+  background: rgba(37, 59, 85, 0.85);
+  color: var(--snow-white);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 248, 252, 0.3);
+  background: rgba(37, 59, 85, 0.85);
+  color: var(--snow-white);
+  font-size: 1.65rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-nav.prev {
+  left: 1.25rem;
+}
+
+.lightbox-nav.next {
+  right: 1.25rem;
+}
+
 .modal-fade-enter-active,
 .modal-fade-leave-active {
   transition: opacity 220ms ease;
@@ -732,7 +1194,6 @@ export default {
 }
 
 @media (max-width: 680px) {
-  .mockup-canvas,
   .featured-columns,
   .placeholder-grid,
   .modal-columns {
